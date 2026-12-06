@@ -1,0 +1,402 @@
+body {
+    background-color: lightblue; /* Your light blue desk surface */
+    margin: 0;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    min-height: 100vh;
+    
+    /* THE FORCE ENGINE: This drops the container directly into the dead middle */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Horizontally centers left-to-right */
+    align-items: center;     /* Vertically centers top-to-bottom */
+    gap:60px;
+}
+
+/* 2. THE BOOK PAGE CONTAINER: All the borders and sketch styles live cleanly here */
+#comic-book-page {
+    background-color: #faf6e8; /* Warm sketchbook paper paper sheet */
+    width: 100%;
+    max-width: 850px;
+    padding: 50px 40px;
+    box-sizing: border-box;
+    /* Layout structural alignment inside the paper sheet */
+    display: flex;
+    flex-direction: column; /* Stacks header, text container, and image vertically */
+    align-items: center;    /* Centers them horizontally within the paper */
+    
+    /* Heavy comic book paper boundaries */
+    border: 6px solid #000000;
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    
+    /* Giant 3D flat comic book box drop shadow */
+    box-shadow: 16px 16px 0px #000000;
+    
+    /* Soft global tilt so the whole sheet looks dynamically placed */
+    transform: rotate(-0.8deg);
+}
+.comic-page{
+    transform: rotate(0.6deg);
+}
+.comic-image-frame {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 45px;
+}
+
+.comic-image-frame img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    border: 5px solid #000000;
+    border-radius: 10px 4px 12px 5px / 5px 12px 4px 14px;
+    transform: rotate(-0.5deg);
+}
+
+header{
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: 2.2rem;
+    color: #000000;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+#into-container {
+    background-color: #faf6e8; /* Warm, raw sketchbook paper color */
+    width: 100%;
+    max-width: 700px;
+    padding: 30px;
+    box-sizing: border-box;
+    
+    /* Heavy ink outlines with irregular corners to look hand-drawn */
+    border: 4px solid #000000;
+    border-radius: 4px 10px 6px 12px / 12px 5px 10px 4px;
+    box-shadow: 6px 6px 0px #000000;
+    
+    /* Slightly counter-rotates against the page so it balances out visually */
+    transform: rotate(1deg);
+}
+
+/* 4. Styles the paragraph text to look like a typed graphic novel */
+#into-container p {
+    font-family: "Courier New", Courier, monospace; 
+    font-weight: bold;
+    color: #111111;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+#comic-book-page {
+    justify-content: center;
+    display: flex;
+
+    flex-direction: column; /* Stacks the elements vertically */
+}
+.post-card {
+    margin-bottom: 35px; /* Adds space below each card */
+}
+
+/* Removes extra margin on the very last paragraph */
+#into-container p:last-child {
+    margin-bottom: 0;
+}
+
+.surprise-wrapper {
+    position: relative;
+    width: 300px;
+    height: 150px;
+    margin: 40px auto; /* Centers it below your comic page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #faf6e8;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+}
+.surprise-text {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 2rem;
+    color: #111111;
+}
+.click-card {
+    position: absolute; /* Sits directly on top of the surprise text */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffde59; /* Comic yellow cover */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+.hidden {
+    opacity: 0;
+    pointer-events: none; /* Lets you click through it while hidden */
+}
+
+.modern-irony-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 520px; /* Matches your screenshot width */
+}
+
+.css-sunset {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(to bottom, #ff5e62, #ff9966);
+    border: 5px solid #000000;
+    border-radius: 10px 4px 12px 5px / 5px 12px 4px 14px;
+    transform: rotate(-0.5deg);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    transition: all 0.3s ease;
+}
+
+.sun {
+    position: absolute;
+    top: 30px;
+    width: 75px;
+    height: 75px;
+    background-color: #ffde59;
+    border-radius: 50%;
+    border: 3px solid #000000;
+    transition: all 0.3s ease;
+}
+
+.mountain {
+    position: absolute;
+    bottom: -20px;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-bottom: 130px solid #2b2d42;
+    transition: all 0.3s ease;
+}
+
+#art-caption {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    border: 3px solid #000000;
+    padding: 6px 12px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+/* Boring "Modern Corporate" State */
+.css-sunset.boring-mode {
+    background: #f4f4f6;
+    border: 1px solid #dcdce0;
+    border-radius: 12px;
+    transform: rotate(0deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    align-items: center;
+}
+
+.css-sunset.boring-mode .sun,
+.css-sunset.boring-mode .mountain {
+    opacity: 0;
+}
+
+.css-sunset.boring-mode #art-caption {
+    border: none;
+    background: #0066ff;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    border-radius: 6px;
+    padding: 12px 24px;
+    margin-bottom: 0;
+}
+
+.comic-btn {
+    margin-top: 18px;
+    padding: 10px 16px;
+    background-color: #ffde59;
+    border: 4px solid #000000;
+    box-shadow: 5px 5px 0px #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.comic-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px #000000;
+}
+
+.device-showcase {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
+.device-wrapper {
+    text-align: center;
+}
+
+.device-label {
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+/* Pure CSS iPhone Frame */
+.iphone-frame {
+    width: 150px;
+    height: 270px;
+    border: 4px solid #000;
+    border-radius: 24px;
+    background: #222;
+    padding: 10px 6px;
+    box-shadow: 5px 5px 0px #000;
+    position: relative;
+}
+
+.iphone-notch {
+    width: 50px;
+    height: 8px;
+    background: #000;
+    border-radius: 0 0 8px 8px;
+    margin: 0 auto 6px auto;
+}
+
+/* Pure CSS iPad Frame */
+.ipad-frame {
+    width: 240px;
+    height: 290px;
+    border: 4px solid #000;
+    border-radius: 18px;
+    background: #222;
+    padding: 14px 10px;
+    box-shadow: 5px 5px 0px #000;
+}
+
+/* Mini Comic Page Inside the Screens */
+.mini-screen {
+    background: #fffdf5;
+    height: calc(100% - 14px);
+    border: 2px solid #000;
+    padding: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.65rem;
+    text-align: left;
+}
+
+.ipad-frame .mini-screen {
+    height: 100%;
+}
+
+.mini-header {
+    background: #ffde59;
+    border: 2px solid #000;
+    font-weight: bold;
+    padding: 3px;
+    text-align: center;
+    font-size: 0.6rem;
+}
+
+.mini-card {
+    background: #fff;
+    border: 1.5px solid #000;
+    padding: 4px;
+    box-shadow: 2px 2px 0 #000;
+}
+
+.mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.mini-art {
+    height: 45px;
+    border: 1.5px solid #000;
+    background: linear-gradient(to bottom, #ff7eb3, #ffde59);
+}
+.dark-vibe {
+    background-color: #1a1a1a !important;
+    color: #ffde59 !important;
+    border-color: #ffde59 !important;
+}
+
+.giant-text {
+    font-size: 1.6rem !important;
+    line-height: 1.4;
+}
+.popup-arena {
+    position: relative;
+    background: #fff;
+    border: 3px solid #000;
+    padding: 25px;
+    min-height: 220px;
+    box-shadow: 5px 5px 0 #000;
+    overflow: hidden;
+}
+
+.annoying-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.fake-popup {
+    background: #ffde59;
+    border: 4px solid #000;
+    padding: 15px;
+    max-width: 280px;
+    text-align: center;
+    box-shadow: 6px 6px 0 #ff4d4d;
+    position: relative;
+}
+
+.fake-close {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fake-cookie-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #000;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
